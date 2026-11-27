@@ -1,0 +1,27 @@
+{
+  "edit_lease_start": {
+    "prefix": "edit_lease_start",
+    "body": "edit_lease_start()",
+    "description": "Edit Lease \u00b7 Control an exclusive editing window with renewal, expiry and explicit release using logical timestamps."
+  },
+  "edit_lease_step": {
+    "prefix": "edit_lease_step",
+    "body": "edit_lease_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Edit Lease \u00b7 Control an exclusive editing window with renewal, expiry and explicit release using logical timestamps."
+  },
+  "edit_lease_command": {
+    "prefix": "edit_lease_command",
+    "body": "edit_lease_command(${1:snapshot})",
+    "description": "Edit Lease \u00b7 Control an exclusive editing window with renewal, expiry and explicit release using logical timestamps."
+  },
+  "edit_lease_replay": {
+    "prefix": "edit_lease_replay",
+    "body": "edit_lease_replay(${1:events}, ${2:values})",
+    "description": "Edit Lease \u00b7 Control an exclusive editing window with renewal, expiry and explicit release using logical timestamps."
+  },
+  "Import edit_lease": {
+    "prefix": "use_edit_lease",
+    "body": "use vendor::edit_lease::edit_lease;",
+    "description": "Import the installed Edit Lease module"
+  }
+}
