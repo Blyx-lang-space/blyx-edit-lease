@@ -2,7 +2,7 @@
   "name": "blyx-edit-lease",
   "displayName": "Edit Lease for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Control an exclusive editing window with renewal, expiry and explicit release using logical timestamps.",
   "license": "MIT",
   "engines": {

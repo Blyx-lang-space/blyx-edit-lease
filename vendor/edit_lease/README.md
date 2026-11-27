@@ -2,7 +2,9 @@
 
 Control an exclusive editing window with renewal, expiry and explicit release using logical timestamps.
 
-Publishing and collaboration · framework · 0.1.1
+Publishing and collaboration · framework · 0.1.2
+
+Framework bird: Secretarybird.
 
 ## Drive the workflow
 
@@ -30,10 +32,10 @@ blyxc native-run main.blyx -- acquire 10 renew 20 clock 20
 ## Try the published project
 
 ```sh
-nest demo edit_lease@0.1.1
+nest demo edit_lease@0.1.2
 blyxc native-run edit_lease-demo/main.blyx
 ```
 
-Install with `nest add edit_lease@0.1.1` and import `vendor::edit_lease::edit_lease`.
+Install with `nest add edit_lease@0.1.2` and import `vendor::edit_lease::edit_lease`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
