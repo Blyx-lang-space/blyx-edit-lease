@@ -1,0 +1,52 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use edit_lease;
+
+pub fn edit_lease_verify_install() -> i64 {
+    let mut state = edit_lease_start();
+    state = edit_lease_step(state, "acquire", 10.0);
+    if (edit_lease_command(state)) != "grant_until" { return 1; }
+    state = edit_lease_step(state, "renew", 9.0);
+    if (edit_lease_command(state)) != "reject" { return 2; }
+    state = edit_lease_step(state, "renew", 20.0);
+    if (edit_lease_command(state)) != "extend_until" { return 3; }
+    state = edit_lease_step(state, "clock", 12.0);
+    if (edit_lease_command(state)) != "reject" { return 4; }
+    state = edit_lease_step(state, "clock", 20.0);
+    if (edit_lease_command(state)) != "expire" { return 5; }
+    if (len(edit_lease_step([], "bad", 0.0))) != 0 { return 6; }
+    if (edit_lease_command(edit_lease_step(edit_lease_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(edit_lease_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "acquire");
+    events = args_push(events, "renew");
+    events = args_push(events, "clock");
+    if (edit_lease_command(edit_lease_replay(events, [10, 20, 20]))) != "expire" { return 9; }
+    let branch_0 = edit_lease_step([0, 0, 0], "acquire", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && edit_lease_command(branch_0) == "grant_until") != true { return 10; }
+    let branch_1 = edit_lease_step([1, 0, 0], "renew", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && edit_lease_command(branch_1) == "extend_until") != true { return 11; }
+    let branch_2 = edit_lease_step([1, 0, 0], "clock", 0.0);
+    if (at(branch_2, 0) == 0.0 && at(branch_2, 1) == 0.0 && edit_lease_command(branch_2) == "expire") != true { return 12; }
+    let branch_3 = edit_lease_step([1, 0, 0], "release", 0.0);
+    if (at(branch_3, 0) == 0.0 && at(branch_3, 1) == 0.0 && edit_lease_command(branch_3) == "unlock") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn edit_lease_check_name(code: i64) -> str {
+    if code == 1 { return "acquire 10.0: grant_until"; }
+    if code == 2 { return "renew 9.0: reject"; }
+    if code == 3 { return "renew 20.0: extend_until"; }
+    if code == 4 { return "clock 12.0: reject"; }
+    if code == 5 { return "clock 20.0: expire"; }
+    if code == 6 { return "len(edit_lease_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "edit_lease_command(edit_lease_step(edit_lease_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(edit_lease_replay(args_new(), [1]))"; }
+    if code == 9 { return "edit_lease_command(edit_lease_replay(events, [10, 20, 20]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && edit_lease_command(branch_0) == \"grant_until\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && edit_lease_command(branch_1) == \"extend_until\""; }
+    if code == 12 { return "at(branch_2, 0) == 0.0 && at(branch_2, 1) == 0.0 && edit_lease_command(branch_2) == \"expire\""; }
+    if code == 13 { return "at(branch_3, 0) == 0.0 && at(branch_3, 1) == 0.0 && edit_lease_command(branch_3) == \"unlock\""; }
+    ""
+}
