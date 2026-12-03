@@ -1,0 +1,13 @@
+use std::cli;
+use edit_lease;
+use batch;
+
+fn main() {
+    let first = edit_lease_replay_chunk(edit_lease_start(), args_push(args_push(args_new(), "acquire"), "unrecognized"), [10.0, 0]);
+    let checkpoint = edit_lease_resume(first);
+    let tail = edit_lease_replay_chunk(checkpoint, args_push(args_push(args_new(), "renew"), "clock"), [20.0, 20.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(edit_lease_command(checkpoint));
+    println!(edit_lease_command(edit_lease_resume(tail)));
+}

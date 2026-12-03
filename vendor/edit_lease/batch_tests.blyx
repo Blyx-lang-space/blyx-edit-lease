@@ -1,0 +1,23 @@
+use std::cli;
+use edit_lease;
+use batch;
+
+fn main() {
+    let first = edit_lease_replay_chunk(edit_lease_start(), args_push(args_push(args_new(), "acquire"), "unrecognized"), [10.0, 0]);
+    let checkpoint = edit_lease_resume(first);
+    let tail = edit_lease_replay_chunk(checkpoint, args_push(args_push(args_new(), "renew"), "clock"), [20.0, 20.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || edit_lease_command(checkpoint) != "grant_until" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 2.0 { process_exit(2); }
+    let expected = edit_lease_replay(args_push(args_push(args_push(args_new(), "acquire"), "renew"), "clock"), [10.0, 20.0, 20.0]);
+    let recovered = edit_lease_resume(tail);
+    if len(recovered) != 3 || edit_lease_command(recovered) != "expire" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = edit_lease_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || edit_lease_command(edit_lease_resume(empty)) != "grant_until" { process_exit(5); }
+    if at(edit_lease_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(edit_lease_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(edit_lease_resume([0, 0, -1, 0, 0])) != 0 || len(edit_lease_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = edit_lease_replay_chunk(edit_lease_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
