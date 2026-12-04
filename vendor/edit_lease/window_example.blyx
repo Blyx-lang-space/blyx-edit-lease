@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use edit_lease;
+
+fn main() {
+    let initial = edit_lease_cursor();
+    let first = edit_lease_replay_window(initial, 0, args_push(args_new(), "acquire"), [10.0]);
+    let remaining = args_push(args_push(args_push(args_new(), "acquire"), "renew"), "clock");
+    let values = [10.0, 20.0, 20.0];
+    let finished = edit_lease_replay_window(first, 0, remaining, values);
+    let repeated = edit_lease_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(edit_lease_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
